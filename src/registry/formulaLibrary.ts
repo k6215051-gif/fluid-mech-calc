@@ -1,0 +1,145 @@
+import { ExperimentCategory } from '../types/experiment';
+
+export interface FormulaLibraryEntry {
+  id: string;
+  category: ExperimentCategory;
+  experimentName: string;
+  title: string;
+  latex: string;
+  variables: string;
+  units: string;
+  notes: string;
+}
+
+export const FORMULA_LIBRARY: FormulaLibraryEntry[] = [
+  {
+    id: 'global-hh',
+    category: 'Pipe Flow',
+    experimentName: 'Global Manometry & Tank',
+    title: 'Mercury-to-Water Differential Head',
+    latex: 'h_h = \\frac{(h_1 - h_2) \\times 12.6}{1000}',
+    variables: 'h₁, h₂: mercury manometer limbs (mm Hg); 12.6 = Sm/Sw - 1',
+    units: 'm of water',
+    notes: 'Used in Major Losses, Venturimeter, Orifice Meter, and Flow Nozzle.',
+  },
+  {
+    id: 'global-tank',
+    category: 'Pipe Flow',
+    experimentName: 'Global Manometry & Tank',
+    title: 'Volumetric Collecting Tank Discharge',
+    latex: 'Q = \\frac{A \\cdot R}{t}',
+    variables: 'A: tank area (0.125 m²), R: rise height (0.1 m), t: collection time (s)',
+    units: 'm³/s',
+    notes: 'Standard volumetric calibration equation across water experiments.',
+  },
+  {
+    id: 'major-f',
+    category: 'Pipe Flow',
+    experimentName: 'EXP 01: Major Losses',
+    title: 'Darcy-Fanning Friction Factor',
+    latex: 'f = \\frac{2 g d h_f}{4 L V^2}, \\quad a = \\frac{\\pi d^2}{4}, \\quad V = \\frac{Q}{a}',
+    variables: 'd: pipe diameter (27/19/15 mm), L: 1.5 m, hf: frictional head loss (m)',
+    units: 'dimensionless',
+    notes: 'Experimental friction factor compared against theoretical correlations.',
+  },
+  {
+    id: 'major-correlations',
+    category: 'Pipe Flow',
+    experimentName: 'EXP 01: Major Losses',
+    title: 'Laminar, Smooth & Rough Pipe Friction Correlations',
+    latex: 'f_{\\text{lam}} = \\frac{16}{Re}, \\quad f_{\\text{smooth}} = \\frac{0.0791}{Re^{0.25}}, \\quad \\frac{1}{\\sqrt{4f_{\\text{rough}}}} = 2\\log_{10}\\left(\\frac{r}{k}\\right) + 1.74',
+    variables: 'Re = ρVd/μ, r = d/2, k = 0.15 mm roughness',
+    units: 'dimensionless',
+    notes: 'Regimes: Re < 2000 Laminar, 2000–4000 Transition, Re > 4000 Turbulent.',
+  },
+  {
+    id: 'minor-hl',
+    category: 'Pipe Flow',
+    experimentName: 'EXP 02: Minor Losses',
+    title: 'Minor Head Loss Across Fittings',
+    latex: 'h_L = (h_1 - h_2)\\left(\\frac{S_m}{S_w} - 1\\right) = 12.6 \\times \\Delta h',
+    variables: 'Sm = 13.6, Sw = 1, Δh = h₁ - h₂',
+    units: 'm of water (or mm H₂O when Δh is in mm)',
+    notes: 'Applied to bends, ball/gate/globe/NRV valves, collar, sudden expansion/contraction.',
+  },
+  {
+    id: 'flow-meter',
+    category: 'Flow Measurement',
+    experimentName: 'EXP 03–05: Venturi, Orifice & Nozzle',
+    title: 'Theoretical Discharge & Coefficient of Discharge',
+    latex: 'Q_{th} = \\frac{A_1 A_2 \\sqrt{2 g h}}{\\sqrt{A_1^2 - A_2^2}}, \\quad C_d = \\frac{Q_a}{Q_{th}}',
+    variables: 'A₁ = πd₁²/4, A₂ = πd₂²/4, h = hh(h₁, h₂)',
+    units: 'Qth in m³/s, Cd dimensionless',
+    notes: 'Also reports diameter ratio d₂/d₁.',
+  },
+  {
+    id: 'v-notch',
+    category: 'Flow Measurement',
+    experimentName: 'EXP 06A: V-Notch',
+    title: 'Triangular Weir (V-Notch) Discharge',
+    latex: 'Q_{th} = \\frac{8}{15} \\sqrt{2g} \\, H^{5/2} \\tan\\left(\\frac{\\theta}{2}\\right), \\quad C_d = \\frac{Q_a}{Q_{th}}',
+    variables: 'H: head over crest (m), θ: notch angle (default 60°)',
+    units: 'm³/s',
+    notes: 'Requires H in meters inside the power law.',
+  },
+  {
+    id: 'rect-notch',
+    category: 'Flow Measurement',
+    experimentName: 'EXP 06B: Rectangular Notch',
+    title: 'Rectangular Weir Discharge',
+    latex: 'Q_{th} = \\frac{2}{3} L \\sqrt{2g} \\, H^{3/2}, \\quad C_d = \\frac{Q_a}{Q_{th}}',
+    variables: 'L: crest width (default 150 mm = 0.15 m), H: head over crest (m)',
+    units: 'm³/s',
+    notes: 'Standard open-channel rectangular notch formula.',
+  },
+  {
+    id: 'impact-jet',
+    category: 'Impact of Jet',
+    experimentName: 'EXP 07: Impact of Jet',
+    title: 'Jet Velocity & Theoretical Vane Forces (kgf)',
+    latex: 'V = \\frac{Q \\times 10^{-3}}{60 A}, \\quad F_{\\text{flat}} = \\frac{\\rho A V^2}{g}, \\quad F_{\\text{inc}} = \\frac{\\rho A V^2}{g}\\sin\\theta, \\quad F_{\\text{hemi}} = \\frac{2\\rho A V^2}{g}',
+    variables: 'Q in LPM, A = πd²/4 (d = 6, 8, 10 mm), θ = 60°, Ci = Fa/Fth',
+    units: 'V in m/s, Forces in kgf',
+    notes: 'Dividing momentum rate ρAV² (Newtons) by g = 9.81 yields kgf.',
+  },
+  {
+    id: 'pumps-main',
+    category: 'Machines',
+    experimentName: 'EXP 09–11: Pumps',
+    title: 'Pump Total Head, Power, Efficiency & Specific Speed',
+    latex: 'H = 10P + 0.0136P_v, \\quad IP = \\frac{K \\cdot 3600 \\cdot \\eta_T \\cdot \\eta_m}{C \\cdot T}, \\quad OP = \\frac{W Q_a H}{1000}, \\quad \\eta = \\frac{OP}{IP}\\times 100',
+    variables: 'P (or P₂ for multi-stage) in kg/cm², Pv in mm Hg, W = 9810 N/m³',
+    units: 'H in m, IP & OP in kW, η in %',
+    notes: 'Specific speed Ns = N√Q / H^(3/4) applies to single-stage and reciprocating pumps.',
+  },
+  {
+    id: 'compressor-main',
+    category: 'Machines',
+    experimentName: 'EXP 12: Two-Stage Air Compressor',
+    title: 'Air Delivery, Swept Flow & Compressor Efficiencies',
+    latex: 'h_a = h_w\\frac{\\rho_w - \\rho_a}{\\rho_a}, \\quad Q_a = C_d a \\sqrt{2gh_a}, \\quad Q_{th} = \\frac{\\pi D^2}{4}L\\frac{N}{60}, \\quad H_a = \\frac{P_d \\times 98066.5}{\\rho_a g}',
+    variables: 'Cd = 0.64, d = 0.02 m, D = 0.07 m, L = 0.085 m, W = 12.684, ηT = 0.75',
+    units: 'Qa & Qth in m³/s, Ha in m of air, ηo & ηvol in %',
+    notes: 'IP = 3600·K·ηT / (C·T), OP = W·Qa·Ha / 1000.',
+  },
+  {
+    id: 'blower-main',
+    category: 'Machines',
+    experimentName: 'EXP 13: Centrifugal Air Blower',
+    title: 'Pitot Air Velocity, Discharge & Blower Efficiency',
+    latex: 'h_{pa} = h_p\\frac{\\rho_w - \\rho_a}{\\rho_a}, \\quad V = C_v\\sqrt{2gh_{pa}}, \\quad Q_a = A V, \\quad \\eta = \\frac{W Q_a h_a / 1000}{3600 K \\eta_m / (C T)} \\times 100',
+    variables: 'N = 1500 rpm, A = 0.12 m², Cv = 0.95, ηm = 0.7, W = 12.684',
+    units: 'V in m/s, Qa in m³/s, η in %',
+    notes: 'Evaluated at 25%, 50%, 75%, and 100% gate openings.',
+  },
+  {
+    id: 'reynolds-ref',
+    category: 'Reference',
+    experimentName: 'REF 01: Reynolds Number',
+    title: 'Reynolds Number, Kinematic Viscosity & Friction Factor',
+    latex: 'Re = \\frac{\\rho V D}{\\mu}, \\quad \\nu = \\frac{\\mu}{\\rho}, \\quad f = \\frac{16}{Re}, \\quad \\frac{L}{D}',
+    variables: 'Lab limits: 2000 / 4000; ANSYS limits: 2100 / 4000; default L = 8 m',
+    units: 'ν in m²/s, Re & f dimensionless',
+    notes: 'Defaults: ρ = 1.0, V = 1.0, D = 0.2 m, μ = 2×10⁻³.',
+  },
+];
